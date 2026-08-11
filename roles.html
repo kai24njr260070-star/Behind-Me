@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乗船名簿 / 役職・アイテム | Behind me</title>
+  <meta name="description" content="Behind me 豪華客船人狼サーバーの役職一覧とアイテム情報。乗客、人狼、船医、警備員、密航者の詳細情報をご確認ください。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ナビゲーションバー -->
+  <header class="navbar">
+    <div class="navbar-logo">
+      <a href="index.html">Behind me</a>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html#story" class="nav-item">物語</a>
+      <a href="index.html#decks" class="nav-item">船内紹介</a>
+      <a href="roles.html" class="nav-item active-page">乗船名簿</a>
+      <a href="index.html#join" class="nav-item">乗船方法</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="https://discord.gg/example" target="_blank" class="discord-btn-small">
+        <span>Discordに参加</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ページヘッダー -->
+  <section class="page-header">
+    <div class="dark-overlay"></div>
+    <div class="hero-fog"></div>
+    <div class="page-header-content">
+      <p class="page-header-label">CREW &amp; WEREWOLVES</p>
+      <h1 class="page-header-title">乗船名簿</h1>
+      <p class="page-header-desc">ノクターン号に乗り合わせた乗客たち。<br>しかし、その中に獣が潜んでいる――</p>
+    </div>
+  </section>
+
+  <!-- タブナビゲーション (役職 / アイテム) -->
+  <div class="roles-page-tabs">
+    <button class="rpage-tab active" data-target="section-roles" id="tab-roles">
+      役職一覧
+    </button>
+    <button class="rpage-tab" data-target="section-items" id="tab-items">
+      アイテム一覧
+    </button>
+  </div>
+
+  <!-- ====================================================
+       役職セクション
+       ==================================================== -->
+  <section id="section-roles" class="roles-section rpage-section active scroll-reveal">
+    <div class="section-container">
+      <h2 class="section-title">役職一覧</h2>
+      <p class="section-subtitle">ROLES</p>
+
+      <!-- 陣営フィルター -->
+      <div class="alignment-filter">
+        <button class="filter-btn active" data-filter="all">すべて</button>
+        <button class="filter-btn" data-filter="good">市民陣営</button>
+        <button class="filter-btn" data-filter="evil">人狼陣営</button>
+      </div>
+
+      <div class="roles-grid" id="roles-grid">
+
+        <!-- 役職カード 1: 乗客 -->
+        <div class="role-card card-passenger" data-alignment="good">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-border"></div>
+              <div class="role-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3 class="role-name">乗客</h3>
+              <p class="role-alignment alignment-good">陣営: 市民陣営</p>
+            </div>
+            <div class="card-back">
+              <div class="card-border-red"></div>
+              <h4 class="back-title">乗客 (市民)</h4>
+              <p class="back-desc">特殊な能力を持たない一般の乗客。しかし、多数決によって不審者を船から追放する絶対的な投票権を持つ。生存者と協力し、誰が嘘をついているか見極めることが重要となる。</p>
+              <div class="back-stat">
+                <span>難易度:</span>
+                <span class="stat-stars">★★☆☆☆</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 役職カード 2: 人狼 -->
+        <div class="role-card card-wolf" data-alignment="evil">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-border"></div>
+              <div class="role-icon icon-crimson">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 2L9 7l-5 1 3 4-2 5 5-2 5 2-2-5 3-4-5-1-3-5z" />
+                  <path d="M8 12s1.5-1.5 4-1.5 4 1.5 4 1.5" />
+                  <circle cx="9.5" cy="9.5" r="1" fill="currentColor"/>
+                  <circle cx="14.5" cy="9.5" r="1" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3 class="role-name color-crimson">人狼</h3>
+              <p class="role-alignment alignment-evil">陣営: 人狼陣営</p>
+            </div>
+            <div class="card-back">
+              <div class="card-border-red"></div>
+              <h4 class="back-title color-crimson">人狼</h4>
+              <p class="back-desc">乗客になりすまして船に潜入した狂暴な獣。夜になると活動を開始し、闇に乗じて乗客を一人ずつ襲撃する。昼の会議では乗客のふりをして周囲を欺き、容疑を擦り付ける話術が求められる。</p>
+              <div class="back-stat">
+                <span>難易度:</span>
+                <span class="stat-stars">★★★★☆</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 役職カード 3: 船医 -->
+        <div class="role-card card-seer" data-alignment="good">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-border"></div>
+              <div class="role-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 8v8" />
+                  <path d="M8 12h8" />
+                </svg>
+              </div>
+              <h3 class="role-name">船医</h3>
+              <p class="role-alignment alignment-good">陣営: 市民陣営</p>
+            </div>
+            <div class="card-back">
+              <div class="card-border-red"></div>
+              <h4 class="back-title">船医 (占い・霊媒)</h4>
+              <p class="back-desc">船内の医療室を拠点とする医学の権威。夜間に任意のプレイヤー1人を検査し、その者が「人間」か「人狼」かを見抜く能力を持つ。また、既に追放された死者のカルテを調べることもできる、市民の切り札。</p>
+              <div class="back-stat">
+                <span>難易度:</span>
+                <span class="stat-stars">★★★☆☆</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 役職カード 4: 警備員 -->
+        <div class="role-card card-bodyguard" data-alignment="good">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-border"></div>
+              <div class="role-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3 class="role-name">警備員</h3>
+              <p class="role-alignment alignment-good">陣営: 市民陣営</p>
+            </div>
+            <div class="card-back">
+              <div class="card-border-red"></div>
+              <h4 class="back-title">警備員 (狩人)</h4>
+              <p class="back-desc">乗客の安全を守るために雇われた警備員。夜ごとに指定したプレイヤー1名の部屋を見回り、人狼の襲撃から護衛する。ただし、自分自身を護衛することはできないため、正体を隠しながら動く必要がある。</p>
+              <div class="back-stat">
+                <span>難易度:</span>
+                <span class="stat-stars">★★★★☆</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 役職カード 5: 密航者 -->
+        <div class="role-card card-madman" data-alignment="evil">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-border"></div>
+              <div class="role-icon icon-gold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                  <line x1="12" y1="22.08" x2="12" y2="12" />
+                </svg>
+              </div>
+              <h3 class="role-name color-gold">密航者</h3>
+              <p class="role-alignment alignment-evil">陣営: 人狼陣営</p>
+            </div>
+            <div class="card-back">
+              <div class="card-border-red"></div>
+              <h4 class="back-title color-gold">密航者 (狂人)</h4>
+              <p class="back-desc">コンテナに隠れて乗船した正体不明の男。人狼を崇拝しており、人狼陣営の勝利を渇望している。自身は人間だが、狂言や虚偽の発言で会議を混乱させ、人狼が有利になるよう場を引っかき回す愉快犯。</p>
+              <div class="back-stat">
+                <span>難易度:</span>
+                <span class="stat-stars">★★★★★</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.roles-grid -->
+    </div>
+  </section>
+
+  <!-- ====================================================
+       アイテムセクション
+       ==================================================== -->
+  <section id="section-items" class="items-section rpage-section scroll-reveal">
+    <div class="section-container">
+      <h2 class="section-title">アイテム一覧</h2>
+      <p class="section-subtitle">ITEMS</p>
+
+      <div class="items-grid">
+
+        <!-- アイテムカード 1: 懐中時計 -->
+        <div class="item-card">
+          <div class="item-icon-wrap">
+            <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="13" r="8"/>
+              <path d="M12 9v4l2.5 2.5"/>
+              <path d="M10 3h4M12 3v2"/>
+            </svg>
+          </div>
+          <div class="item-info">
+            <h3 class="item-name">懐中時計</h3>
+            <p class="item-rarity rarity-common">レアリティ: コモン</p>
+            <p class="item-desc">正確な時刻を知ることができる。行動ターンの残り時間を把握するのに役立つ。一部の役職では、特定のタイミングに使うと追加効果が発動する。</p>
+          </div>
+        </div>
+
+        <!-- アイテムカード 2: 秘密の鍵 -->
+        <div class="item-card">
+          <div class="item-icon-wrap">
+            <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="7.5" cy="15.5" r="5.5"/>
+              <path d="M21 2l-9.6 9.6"/>
+              <path d="M15.5 7.5l3 3L22 7l-3-3"/>
+            </svg>
+          </div>
+          <div class="item-info">
+            <h3 class="item-name">秘密の鍵</h3>
+            <p class="item-rarity rarity-rare">レアリティ: レア</p>
+            <p class="item-desc">船内の施錠された部屋を開けることができる。証拠品の発見や、人狼の隠れ家へのアクセスに使用される。所持しているだけで怪しまれることも。</p>
+          </div>
+        </div>
+
+        <!-- アイテムカード 3: 毒薬 -->
+        <div class="item-card">
+          <div class="item-icon-wrap item-icon-crimson">
+            <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M10 2v4L4 13v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7l-6-7V2"/>
+              <path d="M8.5 2h7"/>
+              <path d="M7 13h10"/>
+            </svg>
+          </div>
+          <div class="item-info">
+            <h3 class="item-name">毒薬</h3>
+            <p class="item-rarity rarity-epic">レアリティ: エピック</p>
+            <p class="item-desc">夜間、対象者に密かに盛ることで行動不能にする。効果は翌朝まで。人狼陣営が使用した場合、市民を投票から除外できる強力な一手となる。</p>
+          </div>
+        </div>
+
+        <!-- アイテムカード 4: 護符 -->
+        <div class="item-card">
+          <div class="item-icon-wrap item-icon-gold">
+            <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <div class="item-info">
+            <h3 class="item-name">護符</h3>
+            <p class="item-rarity rarity-rare">レアリティ: レア</p>
+            <p class="item-desc">1度限り、人狼の夜間襲撃を無効化する。使用すると消滅するため、タイミングを見極めて使うことが重要。市民陣営の生存率を大きく上げる守りのアイテム。</p>
+          </div>
+        </div>
+
+        <!-- アイテムカード 5: 望遠鏡 -->
+        <div class="item-card">
+          <div class="item-icon-wrap">
+            <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+              <path d="M11 8v6M8 11h6"/>
+            </svg>
+          </div>
+          <div class="item-info">
+            <h3 class="item-name">望遠鏡</h3>
+            <p class="item-rarity rarity-common">レアリティ: コモン</p>
+            <p class="item-desc">夜間に船内の別エリアを監視できる。誰かが移動している痕跡を捉えられるが、使用した事実が他プレイヤーに察知されるリスクもある。</p>
+          </div>
+        </div>
+
+        <!-- アイテムカード 6: 匿名の手紙 -->
+        <div class="item-card">
+          <div class="item-icon-wrap">
+            <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div class="item-info">
+            <h3 class="item-name">匿名の手紙</h3>
+            <p class="item-rarity rarity-common">レアリティ: コモン</p>
+            <p class="item-desc">誰に送ったかが分からない形で、任意のプレイヤーに1つのメッセージを届けられる。情報提供や撹乱、偽情報の流布など、使い方次第でゲームを大きく動かす。</p>
+          </div>
+        </div>
+
+      </div><!-- /.items-grid -->
+
+      <p class="items-note">※ アイテムの詳細な入手方法や使用条件はゲーム内ルールブックを参照してください。</p>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <span class="logo-main">Behind me</span>
+        <span class="logo-sub">Minecraft Werewolf Server</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#story">物語</a>
+        <a href="index.html#decks">船内紹介</a>
+        <a href="roles.html">乗船名簿</a>
+        <a href="index.html#join">乗船方法</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Behind me Server. All rights reserved. This server is not affiliated with Mojang Studios.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="roles.js"></script>
+</body>
+</html>
