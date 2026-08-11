@@ -112,6 +112,9 @@ body {
 }
 
 .navbar-logo a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-family: var(--font-serif);
   font-size: 1.6rem;
   font-weight: 700;
@@ -120,6 +123,18 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   letter-spacing: 2px;
+}
+
+.nav-logo-svg {
+  width: 38px;
+  height: 38px;
+  filter: drop-shadow(0 0 5px rgba(191, 149, 63, 0.4));
+  transition: var(--transition-smooth);
+}
+
+.navbar-logo a:hover .nav-logo-svg {
+  transform: rotate(5deg) scale(1.05);
+  filter: drop-shadow(0 0 8px rgba(191, 149, 63, 0.7));
 }
 
 .nav-links {
@@ -251,11 +266,11 @@ body {
   margin-bottom: 20px;
 }
 
-.ship-icon {
-  width: 100px;
-  height: auto;
-  filter: drop-shadow(0 0 8px rgba(191, 149, 63, 0.4));
-  margin-bottom: 10px;
+.hero-logo-svg {
+  width: 120px;
+  height: 120px;
+  filter: drop-shadow(0 0 15px rgba(191, 149, 63, 0.5));
+  margin-bottom: 12px;
   animation: shipFloat 4s ease-in-out infinite;
 }
 
@@ -962,7 +977,20 @@ body {
 .footer-logo {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo-svg {
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 0 6px rgba(191, 149, 63, 0.4));
+  transition: var(--transition-smooth);
+}
+
+.footer-logo:hover .footer-logo-svg {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 12px rgba(191, 149, 63, 0.7));
 }
 
 .logo-main {
