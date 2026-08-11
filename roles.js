@@ -1,4 +1,29 @@
 /* ==========================================================================
+   ローディング画面 制御
+   ========================================================================== */
+(function () {
+  const loader = document.getElementById('loader');
+  if (!loader) return;
+
+  const HIDE_DELAY = 3000;
+
+  function hideLoader() {
+    loader.classList.add('hide');
+    loader.addEventListener('transitionend', () => {
+      loader.remove();
+    }, { once: true });
+  }
+
+  if (document.readyState === 'complete') {
+    setTimeout(hideLoader, HIDE_DELAY);
+  } else {
+    window.addEventListener('load', () => {
+      setTimeout(hideLoader, HIDE_DELAY);
+    });
+  }
+})();
+
+/* ==========================================================================
    roles.html 専用スクリプト
    - 役職 / アイテム タブの切り替え
    - 陣営フィルター（すべて / 市民陣営 / 人狼陣営）

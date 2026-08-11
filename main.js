@@ -1,4 +1,31 @@
 /* ==========================================================================
+   ローディング画面 制御
+   ========================================================================== */
+(function () {
+  const loader = document.getElementById('loader');
+  if (!loader) return;
+
+  // ページ読み込み完了後、アニメーション時間（3秒）経過でフェードアウト
+  const HIDE_DELAY = 3000; // ms
+
+  function hideLoader() {
+    loader.classList.add('hide');
+    // フェードアウト完了後にDOM削除
+    loader.addEventListener('transitionend', () => {
+      loader.remove();
+    }, { once: true });
+  }
+
+  if (document.readyState === 'complete') {
+    setTimeout(hideLoader, HIDE_DELAY);
+  } else {
+    window.addEventListener('load', () => {
+      setTimeout(hideLoader, HIDE_DELAY);
+    });
+  }
+})();
+
+/* ==========================================================================
    Deck Guide (船内施設) データの定義と切り替え制御
    ========================================================================== */
 const DECK_DATA = {

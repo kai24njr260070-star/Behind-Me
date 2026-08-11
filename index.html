@@ -13,7 +13,76 @@
 </head>
 <body>
 
-  <!-- ナビゲーションバー -->
+  <!-- ===== ローディング画面 ===== -->
+  <div id="loader">
+    <div class="loader-fog loader-fog-1"></div>
+    <div class="loader-fog loader-fog-2"></div>
+
+    <div class="loader-scene">
+      <!-- 月 -->
+      <div class="loader-moon">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="moon-grad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fcf6ba"/>
+              <stop offset="60%" stop-color="#c8a84b"/>
+              <stop offset="100%" stop-color="#8b6914"/>
+            </radialGradient>
+            <filter id="moon-glow">
+              <feGaussianBlur stdDeviation="6" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <circle cx="60" cy="60" r="50" fill="url(#moon-grad)" filter="url(#moon-glow)" opacity="0.95"/>
+          <!-- 月のクレーター風模様 -->
+          <circle cx="42" cy="45" r="6" fill="rgba(0,0,0,0.07)"/>
+          <circle cx="72" cy="38" r="4" fill="rgba(0,0,0,0.06)"/>
+          <circle cx="55" cy="70" r="5" fill="rgba(0,0,0,0.05)"/>
+          <circle cx="78" cy="65" r="3" fill="rgba(0,0,0,0.06)"/>
+        </svg>
+      </div>
+
+      <!-- 狼のシルエット -->
+      <div class="loader-wolf">
+        <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" fill="#0a0c14">
+          <!-- 丘 -->
+          <ellipse cx="100" cy="155" rx="110" ry="35" fill="#07090f"/>
+          <!-- 狼の体（後ろ足・胴） -->
+          <ellipse cx="85" cy="118" rx="32" ry="18" fill="#0a0c14"/>
+          <!-- 後ろ足 -->
+          <rect x="60" y="128" width="10" height="22" rx="4" fill="#0a0c14"/>
+          <rect x="78" y="130" width="10" height="20" rx="4" fill="#0a0c14"/>
+          <!-- しっぽ -->
+          <path d="M115 110 Q140 90 148 105 Q140 115 115 118 Z" fill="#0a0c14"/>
+          <!-- 首・頭 -->
+          <ellipse cx="72" cy="100" rx="18" ry="22" fill="#0a0c14" transform="rotate(-20,72,100)"/>
+          <!-- 口・吠え -->
+          <path d="M58 82 Q55 72 62 65 Q70 58 76 65 Q80 72 75 80 Z" fill="#0a0c14"/>
+          <!-- 耳（左） -->
+          <polygon points="60,75 52,52 68,68" fill="#0a0c14"/>
+          <!-- 耳（右） -->
+          <polygon points="74,70 72,48 84,65" fill="#0a0c14"/>
+          <!-- 前足 -->
+          <rect x="90" y="118" width="10" height="24" rx="4" fill="#0a0c14"/>
+          <rect x="104" y="120" width="10" height="22" rx="4" fill="#0a0c14"/>
+          <!-- 目（赤く光る） -->
+          <circle cx="64" cy="72" r="2.5" fill="#e50914" opacity="0.9"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- テキスト -->
+    <div class="loader-text-wrap">
+      <p class="loader-label">Minecraft Werewolf Server</p>
+      <h1 class="loader-title">Behind me</h1>
+      <div class="loader-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+  <!-- ===== /ローディング画面 ===== -->
+
+
   <header class="navbar">
     <div class="navbar-logo">
       <a href="#hero">Behind me</a>

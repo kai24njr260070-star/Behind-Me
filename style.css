@@ -1281,3 +1281,166 @@ body {
   .items-grid { grid-template-columns: 1fr; }
   .item-card { flex-direction: column; align-items: center; text-align: center; }
 }
+
+/* ==========================================================================
+   ローディング画面
+   ========================================================================== */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #04050a;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#loader.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* 霧レイヤー */
+.loader-fog {
+  position: absolute;
+  inset: 0;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.18 0"/></filter><rect width="900" height="500" filter="url(%23f)" fill="%23ffffff"/></svg>') repeat-x center;
+  pointer-events: none;
+}
+
+.loader-fog-1 {
+  animation: loaderFog1 25s linear infinite;
+  opacity: 0.12;
+  top: 40%;
+}
+
+.loader-fog-2 {
+  animation: loaderFog2 35s linear infinite;
+  opacity: 0.07;
+  top: 55%;
+}
+
+@keyframes loaderFog1 {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes loaderFog2 {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+/* シーン（月 + 狼）コンテナ */
+.loader-scene {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin-bottom: 40px;
+}
+
+/* 月 */
+.loader-moon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 120px;
+  animation: moonRise 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  filter: drop-shadow(0 0 30px rgba(200, 168, 75, 0.6));
+}
+
+@keyframes moonRise {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(30px); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* 狼シルエット */
+.loader-wolf {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 160px;
+  animation: wolfAppear 1s ease 1.2s forwards;
+  opacity: 0;
+}
+
+@keyframes wolfAppear {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(15px); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* 狼の目が脈動して光る */
+.loader-wolf svg circle[fill="#e50914"] {
+  animation: eyeGlow 1.2s ease-in-out 2s infinite alternate;
+}
+
+@keyframes eyeGlow {
+  0%   { opacity: 0.5; r: 2.5; }
+  100% { opacity: 1;   r: 3.5; filter: drop-shadow(0 0 6px #e50914); }
+}
+
+/* テキストエリア */
+.loader-text-wrap {
+  text-align: center;
+  animation: textFadeIn 1s ease 1.8s forwards;
+  opacity: 0;
+}
+
+@keyframes textFadeIn {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.loader-label {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 5px;
+  color: var(--text-sub);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.loader-title {
+  font-family: var(--font-serif);
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: 6px;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 12px rgba(191, 149, 63, 0.3));
+  margin-bottom: 24px;
+}
+
+/* ドットアニメーション（ローディングインジケーター） */
+.loader-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.loader-dots span {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-color);
+  animation: dotPulse 1.2s ease-in-out infinite;
+}
+
+.loader-dots span:nth-child(1) { animation-delay: 0s; }
+.loader-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loader-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotPulse {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.3; }
+  40%           { transform: scale(1.2); opacity: 1; background: var(--crimson-color); }
+}
