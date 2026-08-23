@@ -5,6 +5,12 @@
   const loader = document.getElementById('loader');
   if (!loader) return;
 
+  // すでに同じセッションで読み込み済みの場合はローダーを即座に削除（アニメーションをスキップ）
+  if (sessionStorage.getItem('loadedBefore')) {
+    loader.remove();
+    return;
+  }
+
   const HIDE_DELAY = 3000;
 
   function hideLoader() {
@@ -12,6 +18,9 @@
     loader.addEventListener('transitionend', () => {
       loader.remove();
     }, { once: true });
+    
+    // 初回ロード完了を記録
+    sessionStorage.setItem('loadedBefore', 'true');
   }
 
   if (document.readyState === 'complete') {
