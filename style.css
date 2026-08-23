@@ -199,10 +199,41 @@ body {
   border-color: transparent;
 }
 
+/* スクロール時のスタイル（黒背景・白文字） */
+.navbar.scrolled {
+  padding: 12px 50px;
+  background: rgba(10, 12, 22, 0.95); /* 深いディープネイビー */
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar.scrolled .nav-item {
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+.navbar.scrolled .nav-item:hover {
+  color: var(--gold-color);
+  opacity: 1;
+}
+
+.navbar.scrolled .discord-btn-small {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.navbar.scrolled .discord-btn-small:hover {
+  color: var(--bg-darker);
+  border-color: transparent;
+}
+
 /* モバイル対応ナビゲーション */
 @media (max-width: 768px) {
   .navbar {
     padding: 15px 24px;
+  }
+  .navbar.scrolled {
+    padding: 10px 24px;
   }
   .nav-links {
     display: none; /* シンプルにするためモバイルでは非表示に（スクロールで遷移可） */

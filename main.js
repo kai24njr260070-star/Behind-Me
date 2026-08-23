@@ -135,13 +135,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const navbar = document.querySelector(".navbar");
   window.addEventListener("scroll", () => {
     if (window.scrollY > 50) {
-      navbar.style.padding = "12px 50px";
-      navbar.style.background = "rgba(255, 255, 255, 0.98)";
-      navbar.style.boxShadow = "0 2px 20px rgba(15, 23, 42, 0.08)";
+      navbar.classList.add("scrolled");
     } else {
-      navbar.style.padding = "20px 50px";
-      navbar.style.background = "rgba(255, 255, 255, 0.85)";
-      navbar.style.boxShadow = "none";
+      navbar.classList.remove("scrolled");
     }
   });
 });

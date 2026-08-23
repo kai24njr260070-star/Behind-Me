@@ -90,11 +90,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const navbar = document.querySelector(".navbar");
   window.addEventListener("scroll", () => {
     if (window.scrollY > 50) {
-      navbar.style.padding = "12px 50px";
-      navbar.style.background = "rgba(5, 6, 11, 0.95)";
+      navbar.classList.add("scrolled");
     } else {
-      navbar.style.padding = "20px 50px";
-      navbar.style.background = "rgba(5, 6, 11, 0.7)";
+      navbar.classList.remove("scrolled");
     }
   });
 });
