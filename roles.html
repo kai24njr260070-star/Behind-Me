@@ -7,7 +7,7 @@
   <meta name="description" content="Behind me 豪華客船人狼サーバーの役職一覧とアイテム情報。乗客、人狼、船医、警備員、密航者の詳細情報をご確認ください。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Sans+JP:wght@300;400;700&family=Noto+Serif+JP:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,11 +20,11 @@
     <div class="loader-scene">
       <svg class="loader-svg-scene" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <!-- 夜空のグラデーション -->
+          <!-- 空のグラデーション（ライトテーマ） -->
           <linearGradient id="loader-sky-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#020307"/>
-            <stop offset="60%" stop-color="#090d1a"/>
-            <stop offset="100%" stop-color="#141a29"/>
+            <stop offset="0%" stop-color="#f8fafc"/>
+            <stop offset="60%" stop-color="#f1f5f9"/>
+            <stop offset="100%" stop-color="#cbd5e1"/>
           </linearGradient>
           <!-- 月の光彩フィルター -->
           <filter id="loader-moon-glow" x="-30%" y="-30%" width="160%" height="160%">
@@ -48,28 +48,28 @@
           </linearGradient>
           <!-- 海のグラデーション（奥・手前） -->
           <linearGradient id="loader-wave-grad-1" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#111829"/>
-            <stop offset="100%" stop-color="#04060c"/>
+            <stop offset="0%" stop-color="#1e293b"/>
+            <stop offset="100%" stop-color="#0f172a"/>
           </linearGradient>
           <linearGradient id="loader-wave-grad-2" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#1a253d"/>
-            <stop offset="100%" stop-color="#020306"/>
+            <stop offset="0%" stop-color="#334155"/>
+            <stop offset="100%" stop-color="#0b1329"/>
           </linearGradient>
         </defs>
 
-        <!-- 背景：夜空と星 -->
+        <!-- 背景：空と星 -->
         <rect width="400" height="300" fill="url(#loader-sky-grad)" rx="8"/>
         <g class="loader-stars">
-          <circle cx="40" cy="50" r="0.8" fill="#fff" opacity="0.4"/>
-          <circle cx="95" cy="35" r="1.2" fill="#fff" opacity="0.6"/>
-          <circle cx="150" cy="65" r="1" fill="#fff" opacity="0.5"/>
-          <circle cx="210" cy="40" r="1.5" fill="#fff" opacity="0.7" class="star-shimmer"/>
-          <circle cx="285" cy="70" r="0.9" fill="#fff" opacity="0.3"/>
-          <circle cx="330" cy="30" r="1.2" fill="#fff" opacity="0.5"/>
-          <circle cx="370" cy="80" r="1" fill="#fff" opacity="0.4"/>
+          <circle cx="40" cy="50" r="0.8" fill="#8c6212" opacity="0.4"/>
+          <circle cx="95" cy="35" r="1.2" fill="#8c6212" opacity="0.6"/>
+          <circle cx="150" cy="65" r="1" fill="#8c6212" opacity="0.5"/>
+          <circle cx="210" cy="40" r="1.5" fill="#8c6212" opacity="0.7" class="star-shimmer"/>
+          <circle cx="285" cy="70" r="0.9" fill="#8c6212" opacity="0.3"/>
+          <circle cx="330" cy="30" r="1.2" fill="#8c6212" opacity="0.5"/>
+          <circle cx="370" cy="80" r="1" fill="#8c6212" opacity="0.4"/>
         </g>
 
-        <!-- 巨大な満月（コントラストの背景として機能） -->
+        <!-- 巨大な満月 -->
         <circle cx="240" cy="115" r="60" fill="url(#loader-moon-grad)" filter="url(#loader-moon-glow)" class="loader-moon-elem"/>
         <!-- 月の模様 -->
         <circle cx="205" cy="90" r="6" fill="#a88028" opacity="0.12"/>
@@ -78,7 +78,7 @@
         <circle cx="215" cy="130" r="5" fill="#a88028" opacity="0.12"/>
 
         <!-- 遠景の霧/雲 -->
-        <path d="M 0 170 Q 120 145 240 170 T 400 170 L 400 300 L 0 300 Z" fill="#0d1424" opacity="0.45"/>
+        <path d="M 0 170 Q 120 145 240 170 T 400 170 L 400 300 L 0 300 Z" fill="#e2e8f0" opacity="0.85"/>
 
         <!-- 豪華客船（本体） -->
         <g class="loader-ship-model">
