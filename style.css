@@ -1180,6 +1180,7 @@ body {
 /* ---- セクション表示切り替え ---- */
 .rpage-section {
   display: none;
+  background: var(--bg-color);
 }
 
 .rpage-section.active {
